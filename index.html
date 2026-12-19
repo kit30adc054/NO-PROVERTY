@@ -4,466 +4,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkillBridge - Learn, Connect, Grow</title>
+<title>SkillBridge - Learn, Earn, Grow</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f4f7fc;color:#182746}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#102448;color:white;padding:25px 17px;position:fixed;height:100vh;overflow-y:auto;z-index:10}
-.brand{font-size:24px;font-weight:800;margin:5px 0 35px;color:white}
-.brand span{color:#60a5fa}
-.menu-title{font-size:11px;color:#9eb2d0;margin:24px 10px 12px;letter-spacing:1.5px}
-.sidebar a{display:block;padding:13px 12px;color:#dce7f9;text-decoration:none;border-radius:10px;margin-bottom:5px;font-size:14px}
-.sidebar a:hover,.sidebar a.active{background:#28549b;color:white}
-.main{margin-left:245px;width:calc(100% - 245px);padding:25px 35px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-.topbar h2{font-size:23px}
-.top-right{display:flex;align-items:center;gap:15px}
-.search{padding:12px 15px;border:1px solid #dce5f1;background:white;border-radius:10px;width:230px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#dbeafe;display:grid;place-items:center;font-size:22px}
-.hero{background:linear-gradient(120deg,#174a91,#347de0);color:white;padding:38px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.hero-content{max-width:550px}
-.hero small{background:#ffffff25;padding:8px 13px;border-radius:20px}
-.hero h1{font-size:35px;margin:22px 0 12px}
-.hero p{line-height:1.7;color:#e5efff}
-.hero-emoji{font-size:85px}
-.btn{display:inline-block;margin-top:17px;padding:12px 20px;border:none;border-radius:9px;background:#2563eb;color:white;font-weight:bold;text-decoration:none;cursor:pointer}
-.btn:hover{background:#174a91}
-.btn.white{background:white;color:#174a91}
-.section{margin-top:35px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.section-head h2{font-size:21px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:25px}
-.stat,.card{background:white;padding:21px;border-radius:15px;border:1px solid #e8edf5;box-shadow:0 4px 15px #18365b08}
-.stat-icon{font-size:27px;margin-bottom:13px}
-.stat h3{font-size:20px;margin-bottom:5px}
-.stat p,.card p{color:#77869c;font-size:13px;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #18365b12}
-.card-icon{width:48px;height:48px;background:#eaf2ff;border-radius:13px;display:grid;place-items:center;font-size:25px;margin-bottom:17px}
-.card h3{font-size:16px;margin-bottom:9px}
-.card button{margin-top:17px;background:#edf4ff;color:#2563eb;border:none;border-radius:8px;padding:10px 15px;cursor:pointer;font-weight:bold}
-.card button:hover{background:#2563eb;color:white}
-.tag{display:inline-block;background:#eaf2ff;color:#2563eb;padding:5px 9px;border-radius:20px;font-size:11px;margin:5px 4px 10px 0}
-.banner{margin-top:30px;background:#e6f0ff;padding:25px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.banner h3{color:#174a91;margin-bottom:8px}
-.banner p{color:#63738b;font-size:13px;line-height:1.6}
-footer{text-align:center;padding:30px 10px;color:#8996a9;font-size:12px;margin-top:30px}
-.hidden{display:none!important}
-.detail-box{background:white;padding:30px;border-radius:18px;border:1px solid #e5eaf2;margin-top:20px;max-width:850px}
-.detail-box h1{font-size:28px;color:#174a91;margin:15px 0}
-.detail-box h3{margin:22px 0 10px}
-.detail-box p,.detail-box li{color:#687891;line-height:1.8;font-size:14px}
-.detail-box ul{padding-left:22px}
-.back{background:#eaf2ff;color:#174a91;border:none;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
-.detail-icon{font-size:55px}
-.form-box{background:white;padding:25px;border-radius:15px;max-width:650px;margin-top:20px}
-.form-box label{display:block;font-size:13px;font-weight:bold;margin-top:15px}
-.form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;border:1px solid #dce5f1;border-radius:8px;margin-top:7px}
-.mobile-menu{display:none;background:#174a91;color:white;border:0;padding:10px 14px;border-radius:8px}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
-.sidebar{left:-260px;transition:.3s}.sidebar.open{left:0}
-.main{margin-left:0;width:100%;padding:18px}
-.mobile-menu{display:block}.topbar{flex-wrap:wrap}.top-right{width:100%}
-.top-right .search{width:100%}.hero{padding:27px 20px}.hero h1{font-size:27px}
-.hero-emoji{display:none}.cards{grid-template-columns:1fr}
-.banner{flex-direction:column;align-items:flex-start}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f3f6fc;color:#183153}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#10264b;color:white;padding:22px;overflow:auto}
+.logo{font-size:25px;font-weight:bold;margin-bottom:30px}
+.logo span{color:#60a5fa}
+.sidebar a{display:block;color:white;text-decoration:none;padding:13px;margin:5px 0;border-radius:8px}
+.sidebar a:hover{background:#315b9b}
+.main{margin-left:230px;padding:28px}
+.top{display:flex;justify-content:space-between;margin-bottom:25px;gap:15px;flex-wrap:wrap}
+.search,input,select,textarea{padding:12px;border:1px solid #d5dce8;border-radius:8px;width:100%;margin:8px 0}
+.hero{background:linear-gradient(120deg,#164b94,#3986e9);color:white;padding:35px;border-radius:17px}
+.hero h1{font-size:34px;margin-bottom:15px}
+.hero p{line-height:1.7}
+.btn{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:8px;margin:10px 5px 5px 0;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.light{background:white;color:#174a91}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:20px}
+.card{background:white;border:1px solid #e4e9f2;border-radius:13px;padding:20px;margin-top:12px}
+.card h3{margin:10px 0}
+.card p{color:#68778d;line-height:1.6;font-size:14px}
+.icon{font-size:30px}
+.section{margin-top:30px}
+.page.hidden,.hidden{display:none!important}
+.detail{background:white;padding:25px;border-radius:13px;margin-top:20px}
+.detail h1{color:#174a91;margin:15px 0}
+.detail h3{margin:18px 0 8px}
+.detail li{margin:8px 0;line-height:1.6}
+.back{background:#e7efff;color:#174a91;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
+.note{background:#fff2ce;padding:15px;border-radius:10px;margin-top:20px;line-height:1.6}
+@media(max-width:750px){
+.sidebar{position:relative;width:100%;height:auto}
+.main{margin-left:0;padding:15px}
+.cards{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<div class="layout">
 
-<aside class="sidebar" id="sidebar">
-<div class="brand">🌉 Skill<span>Bridge</span></div>
-<div class="menu-title">MAIN MENU</div>
-<a href="#home" data-page="home" class="active">🏠 Dashboard</a>
-<a href="#opportunities" data-page="opportunities">💼 Find Work</a>
-<a href="#learning" data-page="learning">📚 Free Courses</a>
-<a href="#scholarships" data-page="scholarships">🎓 Scholarships</a>
-<div class="menu-title">COMMUNITY</div>
-<a href="#community" data-page="community">🤝 Community</a>
-<a href="#sponsors" data-page="sponsors">⭐ Sponsors</a>
-<a href="#employers" data-page="employers">🏢 Employers</a>
-<a href="#" onclick="go('volunteers')">🏢 NGO / Volunteer Portal</a>
-<div class="menu-title">ACCOUNT</div>
-<a href="#dashboard" data-page="dashboard">📊 Provider Dashboard</a>
-<a href="#help" data-page="help">🆘 Emergency Help</a>
-<a href="#contact" data-page="contact">✉️ Contact</a>
+<aside class="sidebar">
+<div class="logo">Skill<span>Bridge</span></div>
+<a href="#" onclick="go('home')">🏠 Dashboard</a>
+<a href="#" onclick="go('work')">💼 Find Work</a>
+<a href="#" onclick="go('learning')">📚 Free Courses</a>
+<a href="#" onclick="go('scholarships')">🎓 Scholarships</a>
+<a href="#" onclick="go('sponsors')">⭐ Sponsors</a>
+<a href="#" onclick="go('employers')">🏢 Employers</a>
+<a href="#" onclick="go('volunteers')">🤝 NGO / Volunteer Portal</a>
+<a href="#" onclick="go('contact')">✉️ Contact</a>
 </aside>
 
 <main class="main">
-<div class="topbar">
-<div style="display:flex;align-items:center;gap:12px">
-<button class="mobile-menu" onclick="toggleSidebar()">☰</button>
-<div><h2 id="pageHeading">Dashboard</h2><p style="color:#8996a9;font-size:13px">Welcome to SkillBridge</p></div>
-</div>
-<div class="top-right">
-<input class="search" id="search" placeholder="🔍 Search this page..." oninput="searchCards()">
-<div class="avatar">👤</div>
-</div>
+<div class="top">
+<h2 id="heading">Dashboard</h2>
+<input class="search" id="search" style="width:220px" placeholder="Search this page..." oninput="searchCards()">
 </div>
 
-<div id="home" class="page">
-<section class="hero">
-<div class="hero-content">
-<small>✨ YOUR GROWTH JOURNEY STARTS HERE</small>
-<h1>Connect. Learn.<br>Grow Together.</h1>
-<p>Discover new opportunities, develop your skills, meet inspiring people and create a better future with SkillBridge.</p>
-<button class="btn white" onclick="go('learning')">Explore Learning →</button>
+<section id="home" class="page">
+<div class="hero">
+<h1>Learn. Earn. Grow.</h1>
+<p>SkillBridge connects families with practical learning, trusted support organisations and suitable work opportunities. Everyone deserves a chance to learn and grow.</p>
+<button class="btn light" onclick="go('learning')">Explore Courses →</button>
+<button class="btn light" onclick="go('work')">Find Opportunities →</button>
 </div>
-<div class="hero-emoji">🚀</div>
-</section>
-<section class="stats">
-<div class="stat"><div class="stat-icon">📚</div><h3>Learning</h3><p>Explore courses</p></div>
-<div class="stat"><div class="stat-icon">💼</div><h3>Careers</h3><p>Find opportunities</p></div>
-<div class="stat"><div class="stat-icon">🤝</div><h3>Community</h3><p>Build connections</p></div>
-<div class="stat"><div class="stat-icon">🌟</div><h3>Growth</h3><p>Develop your skills</p></div>
-</section>
-<section class="section">
-<div class="section-head"><h2>Explore SkillBridge</h2></div>
 <div class="cards">
-<div class="card"><div class="card-icon">📚</div><h3>Free Courses</h3><p>Learn new technical skills.</p><button onclick="go('learning')">Explore Courses</button></div>
-<div class="card"><div class="card-icon">💼</div><h3>Find Work</h3><p>Discover jobs and internships.</p><button onclick="go('opportunities')">Explore Jobs</button></div>
-<div class="card"><div class="card-icon">🎓</div><h3>Scholarships</h3><p>Find education support.</p><button onclick="go('scholarships')">Explore</button></div>
+<div class="card"><div class="icon">🧵</div><h3>Practical Skills</h3><p>Tailoring, embroidery, cooking and handicrafts.</p><button class="btn" onclick="go('learning')">Explore</button></div>
+<div class="card"><div class="icon">💼</div><h3>Work Opportunities</h3><p>Discover skill-based opportunities and training.</p><button class="btn" onclick="go('work')">Explore</button></div>
+<div class="card"><div class="icon">🎓</div><h3>Scholarships</h3><p>Find education support and scholarship information.</p><button class="btn" onclick="go('scholarships')">Explore</button></div>
+</div>
+<div class="note">SkillBridge aims to make learning and opportunities accessible to people from economically disadvantaged backgrounds.</div>
+</section>
+
+<section id="learning" class="page hidden">
+<h2>📚 Free Courses and Practical Training</h2>
+<div class="cards" id="courseCards">
+<div class="card"><div class="icon">🧵</div><h3>Tailoring & Stitching</h3><p>Hand stitching, machine stitching and clothing repair.</p><button class="btn" onclick="details('tailoring')">View Course</button></div>
+<div class="card"><div class="icon">🪡</div><h3>Embroidery & Aari Work</h3><p>Embroidery patterns, thread work and decorative stitching.</p><button class="btn" onclick="details('embroidery')">View Course</button></div>
+<div class="card"><div class="icon">🍲</div><h3>Cooking</h3><p>Food preparation, kitchen hygiene and basic cooking.</p><button class="btn" onclick="details('cooking')">View Course</button></div>
+<div class="card"><div class="icon">🧺</div><h3>Handicrafts</h3><p>Paper crafts, handmade products and decoration.</p><button class="btn" onclick="details('crafts')">View Course</button></div>
+<div class="card"><div class="icon">💇</div><h3>Beauty Basics</h3><p>Personal care, hygiene and customer service basics.</p><button class="btn" onclick="details('beauty')">View Course</button></div>
+<div class="card"><div class="icon">💻</div><h3>Basic Computer Skills</h3><p>Typing, email and basic computer usage.</p><button class="btn" onclick="details('computer')">View Course</button></div>
+<div class="card"><div class="icon">🗣️</div><h3>Communication Skills</h3><p>Speaking, listening and workplace communication.</p><button class="btn" onclick="details('communication')">View Course</button></div>
 </div>
 </section>
+
+<section id="work" class="page hidden">
+<h2>💼 Find Work and Opportunities</h2>
+<div class="cards">
+<div class="card"><h3>🧵 Tailoring Work</h3><p>Explore tailoring training and clothing repair opportunities.</p><button class="btn" onclick="details('tailoringWork')">Explore Details</button></div>
+<div class="card"><h3>🪡 Embroidery Work</h3><p>Explore embroidery and decorative stitching skills.</p><button class="btn" onclick="details('embroideryWork')">Explore Details</button></div>
+<div class="card"><h3>🧺 Handmade Products</h3><p>Explore handicraft training and product-making skills.</p><button class="btn" onclick="details('craftWork')">Explore Details</button></div>
+<div class="card"><h3>🍲 Food Preparation</h3><p>Explore cooking and food preparation training.</p><button class="btn" onclick="details('foodWork')">Explore Details</button></div>
+<div class="card"><h3>🛍️ Retail Skills</h3><p>Learn customer service and retail basics.</p><button class="btn" onclick="details('retailWork')">Explore Details</button></div>
+<div class="card"><h3>💻 Computer Skills</h3><p>Learn typing and office assistant skills.</p><button class="btn" onclick="details('computerWork')">Explore Details</button></div>
 </div>
-
-<div id="learning" class="page hidden">
-<div class="section-head"><h2>📚 Free Courses</h2><span class="tag">Learning Centre</span></div>
-<p>Choose a course and click View Details to explore its syllabus and learning link.</p>
-<div class="cards section" id="courseCards">
-<div class="card"><div class="card-icon">🌐</div><h3>HTML & CSS for Beginners</h3><span class="tag">Beginner</span><p>Learn to create and design websites from the beginning.</p><button onclick="details('html')">View Details →</button></div>
-<div class="card"><div class="card-icon">☕</div><h3>Java Programming</h3><span class="tag">Beginner</span><p>Learn Java syntax, conditions, loops and OOP.</p><button onclick="details('java')">View Details →</button></div>
-<div class="card"><div class="card-icon">🐍</div><h3>Python Programming</h3><span class="tag">Beginner</span><p>Start coding with Python and build simple projects.</p><button onclick="details('python')">View Details →</button></div>
-<div class="card"><div class="card-icon">🤖</div><h3>Artificial Intelligence</h3><span class="tag">Beginner</span><p>Understand AI concepts and real-world applications.</p><button onclick="details('ai')">View Details →</button></div>
-<div class="card"><div class="card-icon">📊</div><h3>Data Science</h3><span class="tag">Beginner</span><p>Learn data analysis and visualisation basics.</p><button onclick="details('data')">View Details →</button></div>
-<div class="card"><div class="card-icon">🗣️</div><h3>Communication Skills</h3><span class="tag">All levels</span><p>Improve presentations, teamwork and speaking skills.</p><button onclick="details('communication')">View Details →</button></div>
-</div>
-</div>
-
-<div id="opportunities" class="page hidden">
-<div class="section-head"><h2>💼 Find Work & Internships</h2></div>
-<p>Explore opportunities. Check the official listing for current openings and requirements.</p>
-<div class="cards section">
-<div class="card"><div class="card-icon">💻</div><h3>Web Development Intern</h3><span class="tag">Internship</span><p>Explore website development experience and beginner projects.</p><button onclick="details('webjob')">View Details →</button></div>
-<div class="card"><div class="card-icon">🤖</div><h3>AI / ML Opportunities</h3><span class="tag">Technology</span><p>Explore AI and machine learning learning opportunities.</p><button onclick="details('aijob')">View Details →</button></div>
-<div class="card"><div class="card-icon">📊</div><h3>Data Analytics</h3><span class="tag">Internship</span><p>Explore data analysis roles and skill requirements.</p><button onclick="details('datajob')">View Details →</button></div>
-<div class="card"><div class="card-icon">☕</div><h3>Java Developer</h3><span class="tag">Programming</span><p>Explore Java development roles and learning paths.</p><button onclick="details('javajob')">View Details →</button></div>
-</div>
-</div>
-
-<div id="scholarships" class="page hidden">
-<div class="section-head"><h2>🎓 Scholarships</h2></div>
-<p>Explore education funding resources. Eligibility and dates vary by scheme.</p>
-<div class="cards section">
-<div class="card"><div class="card-icon">🏛️</div><h3>National Scholarship Portal</h3><p>Explore central government scholarship schemes.</p><button onclick="details('nsp')">View Details →</button></div>
-<div class="card"><div class="card-icon">🎓</div><h3>AICTE Scholarships</h3><p>Explore scholarships for eligible technical education students.</p><button onclick="details('aicte')">View Details →</button></div>
-<div class="card"><div class="card-icon">🌟</div><h3>Tamil Nadu Scholarships</h3><p>Explore state education support information.</p><button onclick="details('tn')">View Details →</button></div>
-</div>
-</div>
-
-<div id="community" class="page hidden">
-<div class="section-head"><h2>🤝 Community</h2></div>
-<p>Connect, share ideas and learn with other students.</p>
-<div class="cards section">
-<div class="card"><div class="card-icon">💻</div><h3>Coding Community</h3><p>Discuss programming and solve learning challenges.</p><button onclick="details('codinggroup')">View Details →</button></div>
-<div class="card"><div class="card-icon">🚀</div><h3>Project Community</h3><p>Share project ideas and build creative solutions.</p><button onclick="details('projectgroup')">View Details →</button></div>
-<div class="card"><div class="card-icon">🎤</div><h3>Career Preparation</h3><p>Practice communication and interview skills.</p><button onclick="details('careergroup')">View Details →</button></div>
-</div>
-</div>
-
-<div id="sponsors" class="page hidden">
-<div class="section-head"><h2>⭐ Sponsors</h2></div>
-<p>Learn how organisations can support education and student growth.</p>
-<div class="cards section">
-<div class="card"><div class="card-icon">📚</div><h3>Education Support</h3><p>Support access to learning resources.</p><button onclick="details('educationsponsor')">View Details →</button></div>
-<div class="card"><div class="card-icon">💻</div><h3>Technology Support</h3><p>Help learners access digital learning opportunities.</p><button onclick="details('techsponsor')">View Details →</button></div>
-</div>
-</div>
-
-<div id="employers" class="page hidden">
-<div class="section-head"><h2>🏢 Employers</h2></div>
-<p>Explore ways for organisations to connect with learners.</p>
-<div class="cards section">
-<div class="card"><div class="card-icon">📢</div><h3>Post Opportunities</h3><p>Share verified jobs and internships.</p><button onclick="details('postjobs')">View Details →</button></div>
-<div class="card"><div class="card-icon">🔎</div><h3>Discover Skills</h3><p>Understand student skills and project experience.</p><button onclick="details('talent')">View Details →</button></div>
-</div>
-</div>
-
-<div id="volunteers" class="page hidden">
-  
-let portalRole = '';
-
-let verificationData = [
-  {id:1, name:'Demo Family 1', status:'Pending'},
-  {id:2, name:'Demo Family 2', status:'Pending'}
-];
-
-function showPortal(id) {
-  const ids = [
-    'portalChoice','ngoLogin','volLogin',
-    'ngoSignup','volSignup','portalDashboard',
-    'verificationPanel','sponsorPanel','jobPanel'
-  ];
-
-  ids.forEach(x => {
-    document.getElementById(x).classList.add('hidden');
-  });
-
-  document.getElementById(id).classList.remove('hidden');
-}
-
-function portalSignup(event, role) {
-  event.preventDefault();
-  alert('Registration submitted for administrator review.');
-  showPortal(role === 'ngo' ? 'ngoLogin' : 'volLogin');
-}
-
-function portalLogin(event, role) {
-  event.preventDefault();
-  portalRole = role;
-
-  document.getElementById('portalWelcome').textContent =
-    role === 'ngo' ? 'Welcome NGO Team!' : 'Welcome Volunteer!';
-
-  showPortal('portalDashboard');
-  updateVerification();
-}
-
-function portalLogout() {
-  portalRole = '';
-  showPortal('portalChoice');
-}
-
-function updateVerification() {
-  const list = document.getElementById('verificationList');
-  list.innerHTML = '';
-
-  const pending = verificationData.filter(
-    x => x.status === 'Pending'
-  ).length;
-
-  document.getElementById('pendingCount').textContent = pending;
-
-  verificationData.forEach(item => {
-    const div = document.createElement('div');
-    div.className = 'card';
-
-    const heading = document.createElement('h3');
-    heading.textContent = 'Application #' + item.id;
-
-    const status = document.createElement('p');
-    status.textContent = 'Status: ' + item.status;
-
-    div.append(heading, status);
-
-    if (portalRole === 'ngo' && item.status === 'Pending') {
-      const button = document.createElement('button');
-      button.textContent = 'Verify Family';
-
-      button.onclick = function() {
-        item.status = 'Verified';
-        updateVerification();
-      };
-
-      div.append(button);
-    }
-
-    list.append(div);
-  });
-}
-
-function postPortalJob(event) {
-  event.preventDefault();
-
-  if (portalRole !== 'ngo') {
-    alert('Only authorised NGO staff can post job alerts.');
-    return;
-  }
-
-  const title = document.getElementById('portalJobTitle').value;
-  const employer = document.getElementById('portalEmployer').value;
-  const location = document.getElementById('portalJobLocation').value;
-  const description = document.getElementById('portalJobDescription').value;
-
-  const div = document.createElement('div');
-  div.className = 'card';
-
-  const h = document.createElement('h3');
-  h.textContent = title;
-
-  const p = document.createElement('p');
-  p.textContent = employer + ' - ' + location + ': ' + description;
-
-  div.append(h, p);
-  document.getElementById('portalJobList').append(div);
-
-  event.target.reset();
-  alert('Demo job alert published.');
-}
-
-<div class="section-head"><h2>❤️ NGO / Volunteers</h2></div>
-<div class="hero"><div class="hero-content"><h1>Become a Volunteer</h1><p>Share your skills and support your community through meaningful activities.</p><button class="btn white" onclick="document.getElementById('volunteerForm').scrollIntoView({behavior:'smooth'})">Register Now →</button></div><div class="hero-emoji">💜</div></div>
-<div class="cards section">
-<div class="card"><div class="card-icon">📚</div><h3>Education Support</h3><p>Help with learning activities.</p><button onclick="details('volteach')">View Details →</button></div>
-<div class="card"><div class="card-icon">🌳</div><h3>Environment Care</h3><p>Explore environmental awareness activities.</p><button onclick="details('volnature')">View Details →</button></div>
-<div class="card"><div class="card-icon">❤️</div><h3>Community Support</h3><p>Support community awareness programmes.</p><button onclick="details('volcommunity')">View Details →</button></div>
-</div>
-<div class="form-box" id="volunteerForm">
-<h2>📝 Volunteer Registration</h2>
-<form onsubmit="registerVolunteer(event)">
-<label>Full Name</label><input required placeholder="Enter your name">
-<label>Email</label><input required type="email" placeholder="Enter email">
-<label>Mobile Number</label><input required type="tel" pattern="[0-9]{10}" placeholder="10 digit mobile number">
-<label>Age</label><input required type="number" min="13" max="100">
-<label>City</label><input required placeholder="Your city">
-<label>Area of Interest</label>
-<select required><option value="">Select interest</option><option>Education</option><option>Environment</option><option>Community Support</option><option>Technology</option></select>
-<label>Why do you want to volunteer?</label><textarea rows="4" required placeholder="Write your reason"></textarea>
-<button class="btn" type="submit">Submit Registration</button>
-<p id="volMessage" style="margin-top:15px;color:green"></p>
-</form>
-</div>
-</div>
-
-<div id="dashboard" class="page hidden">
-<h2>📊 Provider Dashboard</h2>
-<p>Preview of provider tools and activities.</p>
-<div class="cards section">
-<div class="card"><div class="card-icon">📚</div><h3>Learning Resources</h3><p>Organise course information and learning materials.</p><button onclick="details('providerCourses')">View Details →</button></div>
-<div class="card"><div class="card-icon">💼</div><h3>Opportunities</h3><p>Review and manage opportunity information.</p><button onclick="details('providerJobs')">View Details →</button></div>
-</div>
-</div>
-
-<div id="help" class="page hidden">
-<h2>🆘 Emergency Help</h2>
-<div class="hero section"><div class="hero-content"><h1>Need Emergency Assistance?</h1><p>For immediate emergencies in India, call 112.</p><a class="btn white" href="tel:112">Call 112</a></div><div class="hero-emoji">🚑</div></div>
-<div class="cards section">
-<div class="card"><div class="card-icon">🚨</div><h3>Emergency Number</h3><p>India's emergency response number.</p><a class="btn" href="tel:112">Call 112</a></div>
-<div class="card"><div class="card-icon">🏥</div><h3>Nearby Hospitals</h3><p>Search hospitals near your location.</p><a class="btn" href="https://www.google.com/maps/search/hospitals+near+me" target="_blank" rel="noopener">Find Hospitals</a></div>
-</div>
-</div>
-
-<div id="contact" class="page hidden">
-<h2>✉️ Contact SkillBridge</h2>
-<div class="form-box">
-<form onsubmit="contactSubmit(event)">
-<label>Your Name</label><input id="contactName" required>
-<label>Email</label><input id="contactEmail" type="email" required>
-<label>Message</label><textarea id="contactMessage" rows="5" required></textarea>
-<button class="btn">Prepare Email</button>
-</form>
-</div>
-</div>
-
-<div id="detailPage" class="page hidden">
-<button class="back" onclick="backToPage()">← Back</button>
-<div class="detail-box" id="detailContent"></div>
-</div>
-
-<section class="banner">
-<div><h3>Your Future Begins Today! 🌟</h3><p>Learn new skills, discover opportunities and grow with SkillBridge.</p></div>
-<button class="btn" onclick="go('learning')">Get Started →</button>
 </section>
-<footer><h3>🌉 SkillBridge</h3><p>Connecting People. Creating Opportunities.</p><p>© 2026 SkillBridge. All Rights Reserved.</p></footer>
+
+<section id="scholarships" class="page hidden">
+<h2>🎓 Scholarships and Education Support</h2>
+<div class="cards">
+<div class="card"><h3>🌟 Reliance Foundation</h3><p>Undergraduate scholarship information.</p><button class="btn" onclick="details('reliance')">View Details</button></div>
+<div class="card"><h3>🏛️ National Scholarship Portal</h3><p>Government scholarship schemes.</p><button class="btn" onclick="details('nsp')">View Details</button></div>
+<div class="card"><h3>🎓 AICTE Scholarships</h3><p>Technical education scholarship information.</p><button class="btn" onclick="details('aicte')">View Details</button></div>
+<div class="card"><h3>🌺 Tamil Nadu Support</h3><p>State education support information.</p><button class="btn" onclick="details('tn')">View Details</button></div>
+</div>
+</section>
+
+<section id="sponsors" class="page hidden">
+<h2>⭐ Sponsors</h2>
+<div class="cards">
+<div class="card"><h3>Education Sponsors</h3><p>Support learning resources and educational needs.</p><button class="btn" onclick="details('educationSponsor')">Explore</button></div>
+<div class="card"><h3>Skills Training Sponsors</h3><p>Support practical training and learning materials.</p><button class="btn" onclick="details('trainingSponsor')">Explore</button></div>
+</div>
+</section>
+
+<section id="employers" class="page hidden">
+<h2>🏢 Employers</h2>
+<div class="card"><h3>Trusted Employer Opportunities</h3><p>Explore how verified organisations can share suitable work and training opportunities.</p><button class="btn" onclick="details('employer')">Explore Details</button></div>
+</section>
+
+<!-- NGO AND VOLUNTEER PORTAL -->
+<section id="volunteers" class="page hidden">
+
+<div id="portalChoice">
+<div class="hero">
+<h1>NGO & Volunteer Portal</h1>
+<p>A separate portal for registered NGOs and approved volunteers to support families and manage verification.</p>
+</div>
+<div class="cards">
+<div class="card"><h3>🏢 NGO Login</h3><p>For registered NGO representatives.</p>
+<button class="btn" onclick="showPortal('ngoLogin')">NGO Login</button>
+<button class="btn" onclick="showPortal('ngoSignup')">NGO Sign Up</button></div>
+<div class="card"><h3>🤝 Volunteer Login</h3><p>For approved volunteers.</p>
+<button class="btn" onclick="showPortal('volLogin')">Volunteer Login</button>
+<button class="btn" onclick="showPortal('volSignup')">Volunteer Sign Up</button></div>
+</div>
+</div>
+
+<div id="ngoLogin" class="detail hidden">
+<button class="back" onclick="showPortal('portalChoice')">← Back</button>
+<h1>NGO Login</h1>
+<form onsubmit="portalLogin(event,'ngo')">
+<input type="email" placeholder="NGO Email ID" required>
+<input type="password" placeholder="Password" required>
+<button class="btn">Login as NGO</button>
+</form>
+<p>New NGO? <a href="#" onclick="showPortal('ngoSignup')">Sign Up</a></p>
+</div>
+
+<div id="volLogin" class="detail hidden">
+<button class="back" onclick="showPortal('portalChoice')">← Back</button>
+<h1>Volunteer Login</h1>
+<form onsubmit="portalLogin(event,'volunteer')">
+<input type="email" placeholder="Volunteer Email ID" required>
+<input type="password" placeholder="Password" required>
+<button class="btn">Login as Volunteer</button>
+</form>
+<p>New volunteer? <a href="#" onclick="showPortal('volSignup')">Sign Up</a></p>
+</div>
+
+<div id="ngoSignup" class="detail hidden">
+<button class="back" onclick="showPortal('portalChoice')">← Back</button>
+<h1>NGO Registration</h1>
+<form onsubmit="portalSignup(event,'ngo')">
+<input placeholder="NGO Name" required>
+<input type="email" placeholder="Official Email ID" required>
+<input placeholder="NGO Registration Number" required>
+<input type="password" placeholder="Create Password" minlength="8" required>
+<button class="btn">Submit NGO Registration</button>
+</form>
+<p>NGO registration requires administrator verification before access is granted.</p>
+</div>
+
+<div id="volSignup" class="detail hidden">
+<button class="back" onclick="showPortal('portalChoice')">← Back</button>
+<h1>Volunteer Registration</h1>
+<form onsubmit="portalSignup(event,'volunteer')">
+<input placeholder="Full Name" required>
+<input type="email" placeholder="Email ID" required>
+<select required><option value="">Select Interest</option><option>Family Support</option><option>Education Support</option><option>Job Assistance</option></select>
+<input type="password" placeholder="Create Password" minlength="8" required>
+<button class="btn">Submit Volunteer Registration</button>
+</form>
+<p>Volunteer registration requires approval before access is granted.</p>
+</div>
+
+<div id="portalDashboard" class="hidden">
+<div class="hero">
+<h1 id="portalWelcome">Welcome!</h1>
+<p>Manage family verification and opportunities.</p>
+<button class="btn light" onclick="portalLogout()">Logout</button>
+</div>
+<div class="cards">
+<div class="card"><h3>📋 Pending Verification</h3><h2 id="pendingCount">2</h2><button class="btn" onclick="showPortal('verificationPanel')">Review Families</button></div>
+<div class="card"><h3>⭐ Sponsor Requests</h3><p>Review sponsor requests.</p><button class="btn" onclick="showPortal('sponsorPanel')">Manage Sponsors</button></div>
+<div class="card"><h3>💼 Job Alerts</h3><p>Publish work opportunities.</p><button class="btn" onclick="showPortal('jobPanel')">Manage Jobs</button></div>
+</div>
+</div>
+
+<div id="verificationPanel" class="detail hidden">
+<button class="back" onclick="showPortal('portalDashboard')">← Dashboard</button>
+<h1>Family Verification Requests</h1>
+<p>These are fictional demonstration records.</p>
+<div id="verificationList"></div>
+</div>
+
+<div id="sponsorPanel" class="detail hidden">
+<button class="back" onclick="showPortal('portalDashboard')">← Dashboard</button>
+<h1>Sponsor Requests</h1>
+<div class="card"><h3>Education Support Sponsor</h3><p>Demo request waiting for review.</p><button class="btn" onclick="alert('Demo sponsor accepted')">Accept</button><button class="btn" onclick="alert('Demo request declined')">Decline</button></div>
+</div>
+
+<div id="jobPanel" class="detail hidden">
+<button class="back" onclick="showPortal('portalDashboard')">← Dashboard</button>
+<h1>Post Job Alert</h1>
+<form onsubmit="postPortalJob(event)">
+<input id="portalJobTitle" placeholder="Job Title" required>
+<input id="portalEmployer" placeholder="Employer Name" required>
+<input id="portalJobLocation" placeholder="Location" required>
+<textarea id="portalJobDescription" placeholder="Job Description" required></textarea>
+<button class="btn">Publish Job Alert</button>
+</form>
+<div id="portalJobList"></div>
+</div>
+</section>
+
+<section id="contact" class="page hidden">
+<h2>Contact SkillBridge</h2>
+<p class="section">For project information, contact your SkillBridge project administrator.</p>
+</section>
+
+<section id="detailPage" class="page hidden">
+<div class="detail" id="detailContent"></div>
+</section>
 </main>
-</div>
 
 <script>
-const info={
-html:{icon:"🌐",title:"HTML & CSS for Beginners",level:"Beginner",duration:"Self-paced",description:"Learn to create websites from scratch. HTML creates the structure and CSS styles the page.",topics:["HTML headings, paragraphs and links","Images, lists and forms","CSS colours, fonts and spacing","Layouts and responsive design"],url:"https://www.w3schools.com/html/"},
-java:{icon:"☕",title:"Java Programming",level:"Beginner",duration:"Self-paced",description:"Start Java programming and learn the foundations of object-oriented programming.",topics:["Variables and data types","If, else and loops","Methods and arrays","Classes and objects"],url:"https://www.w3schools.com/java/"},
-python:{icon:"🐍",title:"Python Programming",level:"Beginner",duration:"Self-paced",description:"Learn Python syntax and create small programs.",topics:["Variables and data types","Conditions and loops","Functions","Lists and dictionaries"],url:"https://www.learnpython.org/"},
-ai:{icon:"🤖",title:"Artificial Intelligence",level:"Beginner",duration:"Self-paced",description:"Understand artificial intelligence, machine learning and responsible AI.",topics:["What is AI?","Machine learning basics","AI applications","Responsible AI"],url:"https://www.elementsofai.com/"},
-data:{icon:"📊",title:"Data Science",level:"Beginner",duration:"Self-paced",description:"Learn how to understand, organise and analyse data.",topics:["Introduction to data","Python for data","Data visualisation","Basic analysis"],url:"https://www.kaggle.com/learn"},
-communication:{icon:"🗣️",title:"Communication Skills",level:"All levels",duration:"Self-paced",description:"Improve your confidence in speaking, listening and presentations.",topics:["Speaking clearly","Listening skills","Teamwork","Presentation practice"],url:"https://www.coursera.org/"},
-webjob:{icon:"💻",title:"Web Development Opportunities",level:"Learning pathway",duration:"Varies by listing",description:"Explore internships and opportunities related to website development. Requirements vary by employer.",topics:["HTML and CSS basics","JavaScript fundamentals","Portfolio projects","Communication skills"],url:"https://internshala.com/internships/"},
-aijob:{icon:"🤖",title:"AI / ML Opportunities",level:"Learning pathway",duration:"Varies by listing",description:"Explore AI and machine learning opportunities. Read each listing carefully to understand its requirements.",topics:["Python fundamentals","Basic mathematics","Data handling","AI project practice"],url:"https://www.linkedin.com/jobs/"},
-datajob:{icon:"📊",title:"Data Analytics Opportunities",level:"Learning pathway",duration:"Varies by listing",description:"Explore data-related opportunities and understand the skills requested by employers.",topics:["Spreadsheets","Python basics","Data visualisation","Problem solving"],url:"https://internshala.com/internships/"},
-javajob:{icon:"☕",title:"Java Developer Opportunities",level:"Learning pathway",duration:"Varies by listing",description:"Explore Java-related roles and the skills employers request.",topics:["Core Java","OOP concepts","Problem solving","Basic database knowledge"],url:"https://www.linkedin.com/jobs/"},
-nsp:{icon:"🏛️",title:"National Scholarship Portal",level:"Government resource",duration:"Check current dates",description:"Explore scholarship schemes listed on India's National Scholarship Portal. Eligibility differs by scheme.",topics:["Check available schemes","Read eligibility conditions","Review required documents","Check official deadlines"],url:"https://scholarships.gov.in/"},
-aicte:{icon:"🎓",title:"AICTE Scholarships",level:"Higher education",duration:"Check current dates",description:"Explore AICTE's official information about technical education schemes and scholarships.",topics:["Review current schemes","Check course eligibility","Read application instructions","Check official notices"],url:"https://www.aicte-india.org/"},
-tn:{icon:"🌟",title:"Tamil Nadu Student Support",level:"State resource",duration:"Check current dates",description:"Explore Tamil Nadu government education and student support information.",topics:["Check current schemes","Review eligibility","Prepare required documents","Follow official announcements"],url:"https://www.tn.gov.in/"},
-codinggroup:{icon:"💻",title:"Coding Community",level:"Student community",duration:"Ongoing",description:"A learning group concept for students interested in programming.",topics:["Discuss coding concepts","Share project ideas","Practise problem solving"],url:"https://www.freecodecamp.org/"},
-projectgroup:{icon:"🚀",title:"Project Community",level:"Student community",duration:"Ongoing",description:"Explore ideas for useful student projects.",topics:["Brainstorm project ideas","Plan features","Build prototypes"],url:"https://github.com/"},
-careergroup:{icon:"🎤",title:"Career Preparation",level:"Student community",duration:"Ongoing",description:"Prepare for future opportunities by developing career skills.",topics:["Communication practice","Resume preparation","Interview basics"],url:"https://www.ncs.gov.in/"},
-educationsponsor:{icon:"📚",title:"Education Support",level:"Sponsor information",duration:"Ongoing",description:"Learn how educational support can help students access learning resources.",topics:["Learning materials","Mentoring","Education access"],url:"https://www.unicef.org/"},
-techsponsor:{icon:"💻",title:"Technology Support",level:"Sponsor information",duration:"Ongoing",description:"Explore ways organisations can support digital learning.",topics:["Digital resources","Technology access","Digital skills"],url:"https://www.unesco.org/"},
-postjobs:{icon:"📢",title:"Post Opportunities",level:"Employer information",duration:"Ongoing",description:"Organisations can prepare verified job and internship listings for students.",topics:["Write clear job descriptions","State eligibility","Share application details"],url:"https://www.linkedin.com/"},
-talent:{icon:"🔎",title:"Discover Skills",level:"Employer information",duration:"Ongoing",description:"Learn about student skills, projects and learning achievements.",topics:["Review project portfolios","Identify skills","Share useful feedback"],url:"https://www.linkedin.com/"},
-volteach:{icon:"📚",title:"Education Support Volunteering",level:"Volunteer activity",duration:"Depends on organiser",description:"Explore supervised opportunities to support learning activities.",topics:["Learning support","Reading activities","Mentoring with supervision"],url:"https://www.unicef.org/"},
-volnature:{icon:"🌳",title:"Environment Care",level:"Volunteer activity",duration:"Depends on organiser",description:"Explore safe, supervised environmental awareness activities.",topics:["Environmental awareness","Recycling education","Community learning"],url:"https://www.unep.org/"},
-volcommunity:{icon:"❤️",title:"Community Support",level:"Volunteer activity",duration:"Depends on organiser",description:"Learn about community awareness activities organised by verified groups.",topics:["Awareness programmes","Community education","Teamwork"],url:"https://www.unv.org/"},
-providerCourses:{icon:"📚",title:"Learning Resources",level:"Provider tools",duration:"Ongoing",description:"A preview of how providers could organise learning resources.",topics:["Prepare course details","Organise learning topics","Share verified course links"],url:"https://www.w3schools.com/"},
-providerJobs:{icon:"💼",title:"Opportunity Management",level:"Provider tools",duration:"Ongoing",description:"A preview of how providers could organise opportunity information.",topics:["Prepare role descriptions","List requirements","Keep listings updated"],url:"https://www.ncs.gov.in/"}
+const courseInfo={
+tailoring:['Tailoring & Stitching','Learn basic stitching and clothing repair.',['Hand stitching','Machine stitching','Taking measurements','Simple clothing repairs'],'Beginners interested in tailoring.','https://www.skillindiadigital.gov.in/'],
+embroidery:['Embroidery & Aari Work','Learn decorative stitching and embroidery basics.',['Thread and needle basics','Embroidery patterns','Aari work introduction','Finishing techniques'],'Beginners interested in craft skills.','https://www.skillindiadigital.gov.in/'],
+cooking:['Cooking','Learn basic food preparation and kitchen hygiene.',['Kitchen hygiene','Food preparation','Basic cooking methods','Safe food storage'],'Beginners interested in food skills.','https://www.fssai.gov.in/'],
+crafts:['Handicrafts','Learn to create handmade products.',['Paper crafts','Reusable products','Decoration','Product presentation'],'Beginners interested in creative skills.','https://www.skillindiadigital.gov.in/'],
+beauty:['Beauty Basics','Learn introductory personal care skills.',['Personal hygiene','Customer care','Basic grooming','Safe working practices'],'Beginners seeking supervised training.','https://www.skillindiadigital.gov.in/'],
+computer:['Basic Computer Skills','Learn the basics of using a computer.',['Keyboard and mouse','Typing','Email','Basic documents'],'People who want to start computer learning.','https://www.digilocker.gov.in/'],
+communication:['Communication Skills','Build confidence in communication.',['Speaking clearly','Listening','Self introduction','Workplace communication'],'All beginners.','https://www.skillindiadigital.gov.in/'],
+tailoringWork:['Tailoring Opportunities','Explore tailoring and clothing repair pathways.',['Stitching practice','Clothing repair','Sample portfolio','Find recognised training'],'Check age and lawful work requirements.','https://www.ncs.gov.in/'],
+embroideryWork:['Embroidery Opportunities','Explore embroidery training and craft pathways.',['Pattern practice','Thread work','Finishing','Sample designs'],'Beginners interested in craft training.','https://www.skillindiadigital.gov.in/'],
+craftWork:['Handmade Products','Explore handmade product skills.',['Choose a craft','Learn safe techniques','Create samples','Understand pricing'],'Beginners with guidance from a trusted provider.','https://www.skillindiadigital.gov.in/'],
+foodWork:['Food Preparation','Explore food preparation training.',['Food hygiene','Safe storage','Basic preparation','Food safety'],'Training and work requirements vary.','https://www.fssai.gov.in/'],
+retailWork:['Retail Skills','Learn customer service and retail basics.',['Customer communication','Product arrangement','Basic billing','Teamwork'],'Check age and job requirements.','https://www.ncs.gov.in/'],
+computerWork:['Computer and Office Skills','Explore computer learning pathways.',['Typing','Documents','Email','Spreadsheets'],'Beginners interested in digital skills.','https://www.ncs.gov.in/'],
+reliance:['Reliance Foundation Undergraduate Scholarship','Scholarship information for eligible undergraduate students.',['Check current eligibility','Review application dates','Read official rules','Apply through official portal'],'Eligibility and availability depend on the current scholarship cycle.','https://scholarships.reliancefoundation.org/UG_Scholarship.aspx'],
+nsp:['National Scholarship Portal','Explore central government scholarship schemes.',['Search schemes','Check eligibility','Read instructions','Check deadlines'],'Students should verify each scheme criteria.','https://scholarships.gov.in/'],
+aicte:['AICTE Scholarships','Explore technical education student support.',['Check current schemes','Review eligibility','Read official instructions'],'Eligibility varies by scheme.','https://www.aicte-india.org/'],
+tn:['Tamil Nadu Student Support','Explore state student support information.',['Check current schemes','Review eligibility','Read official announcements'],'Check relevant government department.','https://www.tn.gov.in/'],
+educationSponsor:['Education Sponsors','Support learning and education resources.',['Books','Study materials','Digital resources','Mentoring'],'For education support organisations.','https://www.unicef.org/'],
+trainingSponsor:['Skills Training Sponsors','Support practical skills training.',['Recognised trainers','Learning materials','Safe training','Clear fee information'],'For skill development organisations.','https://www.skillindiadigital.gov.in/'],
+employer:['Trusted Employer Opportunities','Employers can share verified work opportunities.',['Describe role','State skills needed','Clearly explain pay and hours','Follow labour laws'],'For verified employers.','https://www.ncs.gov.in/']
 };
 
-let currentPage="home";
 function go(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-document.getElementById("detailPage").classList.add("hidden");
-document.getElementById(id).classList.remove("hidden");
-currentPage=id;
-document.getElementById("pageHeading").textContent=document.querySelector('[data-page="'+id+'"]')?.textContent.trim()||id;
-document.querySelectorAll(".sidebar a").forEach(a=>a.classList.toggle("active",a.dataset.page===id));
-document.getElementById("sidebar").classList.remove("open");
-document.getElementById("search").value="";
+document.querySelectorAll('.main>.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.getElementById('heading').textContent=id==='home'?'Dashboard':id==='learning'?'Free Courses':id==='work'?'Find Work':id.charAt(0).toUpperCase()+id.slice(1);
+document.getElementById('search').value='';
 window.scrollTo(0,0);
 }
 function details(key){
-const d=info[key];
-if(!d)return;
-currentPage=document.querySelector(".page:not(.hidden)")?.id||"home";
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-document.getElementById("detailPage").classList.remove("hidden");
-document.getElementById("pageHeading").textContent="Details";
-document.getElementById("detailContent").innerHTML=`
-<div class="detail-icon">${d.icon}</div>
-<span class="tag">${d.level}</span>
-<h1>${d.title}</h1>
-<p>${d.description}</p>
-<h3>📖 Course / Opportunity Details</h3>
-<p>Duration: ${d.duration}</p>
-<h3>What you will explore</h3>
-<ul>${d.topics.map(t=>`<li>${t}</li>`).join("")}</ul>
-<a class="btn" href="${d.url}" target="_blank" rel="noopener">Visit Official Website ↗</a>`;
+const d=courseInfo[key];
+const current=document.querySelector('.main>.page:not(.hidden)').id;
+document.querySelectorAll('.main>.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById('detailPage').classList.remove('hidden');
+document.getElementById('heading').textContent='Details';
+document.getElementById('detailContent').innerHTML=
+'<button class="back" onclick="go(\''+current+'\')">← Back</button>'+
+'<h1>'+d[0]+'</h1><p>'+d[1]+'</p><h3>Topics</h3><ul>'+
+d[2].map(x=>'<li>'+x+'</li>').join('')+
+'</ul><h3>Who can join?</h3><p>'+d[3]+'</p>'+
+'<a class="btn" href="'+d[4]+'" target="_blank" rel="noopener">Visit Official Website ↗</a>';
 window.scrollTo(0,0);
 }
-function backToPage(){go(currentPage)}
-function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
 function searchCards(){
-const value=document.getElementById("search").value.toLowerCase();
-const active=document.querySelector(".page:not(.hidden)");
-if(!active)return;
-active.querySelectorAll(".card").forEach(card=>{
-card.classList.toggle("hidden",!card.innerText.toLowerCase().includes(value));
+const value=document.getElementById('search').value.toLowerCase();
+const page=document.querySelector('.main>.page:not(.hidden)');
+if(page)page.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(value)?'':'none');
+}
+
+// NGO / VOLUNTEER DEMO PORTAL
+let portalRole='';
+let verificationData=[
+{id:1,name:'Demo Family A',area:'Tailoring Support',status:'Pending'},
+{id:2,name:'Demo Family B',area:'Education Support',status:'Pending'}
+];
+function showPortal(id){
+const ids=['portalChoice','ngoLogin','volLogin','ngoSignup','volSignup','portalDashboard','verificationPanel','sponsorPanel','jobPanel'];
+ids.forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function portalSignup(event,role){
+event.preventDefault();
+alert('Registration submitted for administrator review. Demo only; account is not saved.');
+showPortal(role==='ngo'?'ngoLogin':'volLogin');
+}
+function portalLogin(event,role){
+event.preventDefault();
+portalRole=role;
+document.getElementById('portalWelcome').textContent=role==='ngo'?'Welcome NGO Team!':'Welcome Volunteer!';
+showPortal('portalDashboard');
+updateVerification();
+}
+function portalLogout(){
+portalRole='';
+showPortal('portalChoice');
+}
+function updateVerification(){
+const list=document.getElementById('verificationList');
+list.innerHTML='';
+document.getElementById('pendingCount').textContent=verificationData.filter(x=>x.status==='Pending').length;
+verificationData.forEach(item=>{
+const div=document.createElement('div');
+div.className='card';
+const h=document.createElement('h3');
+h.textContent='Application #'+item.id;
+const p=document.createElement('p');
+p.textContent=item.name+' — '+item.area+' — '+item.status;
+div.append(h,p);
+if(item.status==='Pending'){
+const b=document.createElement('button');
+b.className='btn';
+b.textContent='Verify Family';
+b.onclick=()=>{
+if(portalRole!=='volunteer'){
+alert('Only volunteers can approve family verification in this demo.');
+return;
+}
+item.status='Verified';
+updateVerification();
+};
+div.append(b);
+}
+list.append(div);
 });
 }
-function registerVolunteer(e){
-e.preventDefault();
-document.getElementById("volMessage").textContent="Thank you! Your demo registration form has been completed. This website does not yet save registrations.";
-e.target.reset();
+function postPortalJob(event){
+event.preventDefault();
+if(portalRole!=='ngo'){
+alert('Only NGO accounts can post job alerts in this demo.');
+return;
 }
-function contactSubmit(e){
-e.preventDefault();
-const subject=encodeURIComponent("SkillBridge Contact");
-const body=encodeURIComponent(
-"Name: "+document.getElementById("contactName").value+
-"\nEmail: "+document.getElementById("contactEmail").value+
-"\nMessage: "+document.getElementById("contactMessage").value);
-window.location.href="mailto:?subject="+subject+"&body="+body;
+const title=document.getElementById('portalJobTitle').value;
+const employer=document.getElementById('portalEmployer').value;
+const location=document.getElementById('portalJobLocation').value;
+const description=document.getElementById('portalJobDescription').value;
+const div=document.createElement('div');
+div.className='card';
+const h=document.createElement('h3');h.textContent=title;
+const p=document.createElement('p');p.textContent=employer+' | '+location+' | '+description;
+div.append(h,p);
+document.getElementById('portalJobList').append(div);
+event.target.reset();
+alert('Demo job alert added.');
 }
-document.querySelectorAll(".sidebar a").forEach(a=>{
-a.addEventListener("click",()=>go(a.dataset.page));
-});
-window.addEventListener("hashchange",()=>{
-const id=location.hash.slice(1);
-if(document.getElementById(id)?.classList.contains("page"))go(id);
-});
+go('home');
 </script>
 </body>
 </html>
