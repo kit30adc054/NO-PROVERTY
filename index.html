@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge | Premium Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #182746;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    background: #102448;
+    color: white;
+    padding: 25px 17px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 5px 0 35px;
+    color: #fff;
+}
+
+.brand span {
+    color: #60a5fa;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #9eb2d0;
+    margin: 24px 10px 12px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 12px;
+    color: #dce7f9;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #28549b;
+    color: white;
+}
+
+/* MAIN */
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 25px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search {
+    padding: 12px 15px;
+    border: 1px solid #dce5f1;
+    background: white;
+    border-radius: 10px;
+    width: 220px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #dbeafe;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #174a91, #347de0);
+    color: white;
+    padding: 38px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero small {
+    background: #ffffff25;
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin: 22px 0 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+    color: #e5efff;
+}
+
+.hero-emoji {
+    font-size: 95px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: #174a91;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #dbeafe;
+}
+
+/* SECTION */
+.section {
+    margin-top: 35px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.section-head h2 {
+    font-size: 21px;
+}
+
+.section-head a {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* STAT CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.stat, .card {
+    background: white;
+    padding: 21px;
+    border-radius: 15px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 4px 15px #18365b08;
+}
+
+.stat-icon {
+    font-size: 27px;
+    margin-bottom: 13px;
+}
+
+.stat h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.stat p {
+    color: #7b8aa3;
+    font-size: 13px;
+}
+
+/* GRID */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.card {
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #18365b12;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    background: #eaf2ff;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #77869c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card button {
+    margin-top: 17px;
+    background: #edf4ff;
+    color: #2563eb;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* FEATURE BANNER */
+.banner {
+    margin-top: 30px;
+    background: #e6f0ff;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.banner h3 {
+    color: #174a91;
+    margin-bottom: 8px;
+}
+
+.banner p {
+    color: #63738b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.banner .btn {
+    background: #2563eb;
+    color: white;
+    margin-top: 0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #8996a9;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* MOBILE */
+.mobile-menu {
+    display: none;
+    background: #174a91;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        left: -260px;
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .top-right {
+        width: 100%;
+    }
+
+    .search {
+        flex: 1;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 27px 20px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero-emoji {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">🌉 Skill<span>Bridge</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+    <a class="active" href="#home">🏠 Dashboard</a>
+    <a href="#opportunities">💼 Find Work</a>
+    <a href="#learning">📚 Free Courses</a>
+    <a href="#scholarships">🎓 Scholarships</a>
+
+    <div class="menu-title">COMMUNITY</div>
+    <a href="#community">🤝 Community</a>
+    <a href="#sponsors">⭐ Sponsors</a>
+    <a href="#employers">🏢 Employers</a>
+    <a href="#volunteers">❤️ NGO / Volunteers</a>
+
+    <div class="menu-title">ACCOUNT</div>
+    <a href="#dashboard">📊 Provider Dashboard</a>
+    <a href="#help">🆘 Emergency Help</a>
+    <a href="#contact">✉️ Contact</a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="home">
+
+    <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+            <div>
+                <h2>Dashboard</h2>
+                <p style="color:#8996a9;font-size:13px">
+                    Welcome to SkillBridge
+                </p>
+            </div>
+        </div>
+
+        <div class="top-right">
+            <input class="search" id="search"
+              placeholder="🔍 Search features..."
+              oninput="searchCards()">
+            <div class="avatar">👤</div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <small>✨ YOUR GROWTH JOURNEY STARTS HERE</small>
+            <h1>Connect. Learn.<br>Grow Together.</h1>
+            <p>
+                Discover new opportunities, develop your skills,
+                meet inspiring people and create a better future
+                with SkillBridge.
+            </p>
+            <a href="#learning" class="btn">Explore Learning →</a>
+        </div>
+        <div class="hero-emoji">🚀</div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <h3>Learning</h3>
+            <p>Explore courses</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">💼</div>
+            <h3>Careers</h3>
+            <p>Find opportunities</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🤝</div>
+            <h3>Community</h3>
+            <p>Build connections</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🌟</div>
+            <h3>Growth</h3>
+            <p>Develop your skills</p>
+        </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section class="section" id="learning">
+        <div class="section-head">
+            <h2>📚 Learning & Development</h2>
+            <a href="#learning">Explore all →</a>
+        </div>
+
+        <div class="cards searchable">
+            <article class="card">
+                <div class="card-icon">💻</div>
+                <h3>Free Courses</h3>
+                <p>Learn programming, technology and digital skills.</p>
+                <button onclick="notify('Explore free learning resources')">
+                    Explore Courses
+                </button>
+            </article>
+
+            <article class="card" id="scholarships">
+                <div class="card-icon">🎓</div>
+                <h3>Scholarships</h3>
+                <p>Discover educational funding and support resources.</p>
+                <button onclick="notify('Scholarship information')">
+                    View Scholarships
+                </button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Skill Development</h3>
+                <p>Build technical, creative and communication skills.</p>
+                <button onclick="notify('Skill development resources')">
+                    Develop Skills
+                </button>
+            </article>
+        </div>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section class="section" id="opportunities">
+        <div class="section-head">
+            <h2>💼 Opportunities</h2>
+            <a href="#opportunities">View all →</a>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="card-icon">💼</div>
+                <h3>Find Work</h3>
+                <p>Discover employment and internship opportunities.</p>
+                <button onclick="notify('Work opportunities')">Explore</button>
+            </article>
+
+            <article class="card" id="employers">
+                <div class="card-icon">🏢</div>
+                <h3>Employers</h3>
+                <p>Connect with organizations and potential employers.</p>
+                <button onclick="notify('Employer section')">Explore</button>
+            </article>
+
+            <article class="card" id="sponsors">
+                <div class="card-icon">⭐</div>
+                <h3>Sponsors</h3>
+                <p>Discover support for learning and community projects.</p>
+                <button onclick="notify('Sponsor section')">Explore</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="section" id="community">
+        <div class="section-head">
+            <h2>🤝 Community & Support</h2>
+        </div>
+
+        <div class="cards">
+            <article class="card" id="volunteers">
+                <div class="card-icon">❤️</div>
+                <h3>NGO / Volunteers</h3>
+                <p>Connect with volunteers and community organizations.</p>
+                <button onclick="notify('NGO and volunteer section')">
+                    Join Community
+                </button>
+            </article>
+
+            <article class="card" id="dashboard">
+                <div class="card-icon">📊</div>
+                <h3>Provider Dashboard</h3>
+                <p>View your activities and manage your profile.</p>
+                <button onclick="notify('Provider dashboard demo')">
+                    Open Dashboard
+                </button>
+            </article>
+
+            <article class="card" id="help">
+                <div class="card-icon">🆘</div>
+                <h3>Emergency Help</h3>
+                <p>Find emergency assistance information.</p>
+                <a href="tel:112" class="btn"
+                   style="background:#dc2626;color:white">
+                    Call 112
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <div>
+            <h3>Your Future Begins Today! 🌟</h3>
+            <p>Learn new skills, discover opportunities and grow with SkillBridge.</p>
+        </div>
+        <a href="#learning" class="btn">Get Started →</a>
+    </section>
+
+    <footer id="contact">
+        <h3>🌉 SkillBridge</h3>
+        <p>Connecting People. Creating Opportunities.</p>
+        <p>© 2026 SkillBridge. All Rights Reserved.</p>
+    </footer>
+
+</main>
+</div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function notify(message) {
+    alert(message + " - SkillBridge");
+}
+
+function searchCards() {
+    const value = document.getElementById("search")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.classList.toggle(
+            "hidden",
+            !card.innerText.toLowerCase().includes(value)
+        );
+    });
+}
+
+document.querySelectorAll(".sidebar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("sidebar").classList.remove("open");
+        document.querySelectorAll(".sidebar a").forEach(item => {
+            item.classList.remove("active");
+        });
+        link.classList.add("active");
+    });
+});
+</script>
+
+</body>
+</html>
