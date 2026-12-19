@@ -231,6 +231,119 @@ body{background:#f3f6fc;color:#183153}
 </section>
 
 <section id="contact" class="page hidden">
+  
+<section id="contact" class="page hidden">
+  <div class="hero">
+    <h1>📞 Contact & Support</h1>
+    <p>Need help? SkillBridge is here to connect families, volunteers and NGOs.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🚨</div>
+      <h3>Emergency Helpline</h3>
+      <p>For immediate emergencies in India, call the official emergency number.</p>
+      <a class="btn" href="tel:112">Call 112</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Volunteer Support</h3>
+      <p>Need help from a volunteer? Send your request below.</p>
+      <button class="btn" onclick="showContactForm('Volunteer Support')">Contact Volunteer</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏢</div>
+      <h3>NGO Support</h3>
+      <p>For NGO registration and partnership enquiries.</p>
+      <button class="btn" onclick="showContactForm('NGO Support')">Contact NGO</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">❤️</div>
+      <h3>Family Assistance</h3>
+      <p>Tell us about the support your family needs.</p>
+      <button class="btn" onclick="showContactForm('Family Assistance')">Request Help</button>
+    </div>
+  </div>
+
+  <div class="detail">
+    <h2>Send Us a Message</h2>
+    <p>Choose the type of support and enter your message.</p>
+
+    <form onsubmit="submitContactMessage(event)">
+      <label>Your Name</label>
+      <input id="contactName" placeholder="Enter your name" required>
+
+      <label>Your Region / District</label>
+      <input id="contactRegion" placeholder="Enter your region" required>
+
+      <label>Contact Number</label>
+      <input id="contactPhone" type="tel" placeholder="Enter your phone number" required>
+
+      <label>Support Type</label>
+      <select id="contactType" required>
+        <option value="">Select support type</option>
+        <option>Volunteer Support</option>
+        <option>NGO Support</option>
+        <option>Family Assistance</option>
+        <option>General Enquiry</option>
+      </select>
+
+      <label>Your Message</label>
+      <textarea id="contactMessage" rows="5" placeholder="Explain what help you need..." required></textarea>
+
+      <button class="btn" type="submit">Submit Message</button>
+    </form>
+
+    <div id="contactConfirmation"></div>
+  </div>
+
+  <div class="note">
+    <strong>Important:</strong> For immediate emergencies, call 112.
+    The SkillBridge contact form is a demonstration and is not monitored
+    as an emergency service.
+  </div>
+</section>
+
+<script>
+function showContactForm(type) {
+  document.getElementById("contactType").value = type;
+  document.getElementById("contactName").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function submitContactMessage(event) {
+  event.preventDefault();
+
+  const message = {
+    name: document.getElementById("contactName").value,
+    region: document.getElementById("contactRegion").value,
+    phone: document.getElementById("contactPhone").value,
+    type: document.getElementById("contactType").value,
+    message: document.getElementById("contactMessage").value
+  };
+
+  const saved = JSON.parse(
+    localStorage.getItem("skillbridgeContactMessages") || "[]"
+  );
+
+  saved.push(message);
+  localStorage.setItem(
+    "skillbridgeContactMessages",
+    JSON.stringify(saved)
+  );
+
+  document.getElementById("contactConfirmation").innerHTML =
+    '<div class="note">Your message has been saved in this browser. Thank you for contacting SkillBridge!</div>';
+
+  event.target.reset();
+}
+</script>
+
 <h2>Contact SkillBridge</h2>
 <p class="section">For project information, contact your SkillBridge project administrator.</p>
 </section>
