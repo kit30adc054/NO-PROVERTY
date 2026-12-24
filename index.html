@@ -130,7 +130,61 @@ body{background:#f3f6fc;color:#183153}
 <div id="portalChoice">
 <div class="hero">
 <h1>NGO & Volunteer Portal</h1>
-<p>A separate portal for registered NGOs and approved volunteers to support families and manage verification.</p>
+<p>A separate portal for registered NGOs and approved volunteers to support families and manage verification
+<section class="sb-contact">
+
+  <h1>📞 Contact SkillBridge</h1>
+  <p>We are here to help poverty families.
+  Contact our support team whenever you need help.</p>
+
+  <div class="contact-grid">
+
+    <div class="contact-card emergency">
+      <h2>🚨 Emergency Contact</h2>
+      <p>For immediate emergency assistance.</p>
+      <h3>India Emergency Helpline: 112</h3>
+      <a href="tel:112" class="contact-btn">
+        Call Emergency
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h2>📱 Missed Call Service</h2>
+      <p>Request a callback from our volunteer team.</p>
+      <input id="missedName" placeholder="Enter your name">
+      <input id="missedPhone" type="tel"
+        placeholder="Enter your phone number">
+      <button onclick="requestCallback()">
+        Request Callback
+      </button>
+      <p id="callbackMessage"></p>
+    </div>
+
+    <div class="contact-card">
+      <h2>🎤 Voice Call Support</h2>
+      <p>Talk directly with a SkillBridge volunteer.</p>
+      <p>Volunteer Support Number:</p>
+      <a href="tel:+91XXXXXXXXXX" class="contact-btn">
+        Start Voice Call
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h2>🤝 Contact Volunteer</h2>
+      <p>Share your problem with our support team.</p>
+      <input id="contactName" placeholder="Your Name">
+      <input id="contactPhone" placeholder="Phone Number">
+      <textarea id="contactProblem"
+        placeholder="Describe your problem"></textarea>
+      <button onclick="sendContact()">
+        Submit Request
+      </button>
+      <p id="contactMessage"></p>
+    </div>
+
+  </div>
+</section>
+.</p>
 </div>
 <div class="cards">
 <div class="card"><h3>🏢 NGO Login</h3><p>For registered NGO representatives.</p>
